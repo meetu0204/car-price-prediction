@@ -146,7 +146,7 @@ This comparison illustrates how reducing the feature set to the **top 5 most imp
 
 Let’s connect on LinkedIn for project discussions or data-driven collaborations:
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/indu-r-3a3767170/)
+[![LinkedIn](https://www.linkedin.com/in/meet-ghataliya-87055332b)
 
 ---
 

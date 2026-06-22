@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Car Price Prediction</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; line-height: 1.6; }
+      label { display: block; margin: 10px 0 4px; font-weight: bold; }
+      input, select { width: 100%; padding: 8px; margin-bottom: 10px; }
+      button { background: #007bff; color: white; border: none; padding: 10px 16px; cursor: pointer; }
+      button:hover { background: #0056b3; }
+      .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .result { padding: 14px; border: 1px solid #ccc; background: #f9f9f9; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <h1>Car Price Prediction</h1>
+    <form method="post" action="/predict">
+      <div class="section">
+        <h2>Car Selection</h2>
+        <div class="row">
+          <div>
+            <label for="company">Company</label>
+            <select name="company" id="company">
+              {% for company in companies %}
+                <option value="{{ company }}" {% if form.company == company %}selected{% endif %}>{{ company }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="model_name">Model</label>
+            <select name="model_name" id="model_name"></select>
+          </div>
+          <div>
+            <label for="fueltype">fueltype</label>
+            <select name="fueltype" id="fueltype">
+              <option value="gas">gas</option>
+              <option value="diesel">diesel</option>
+            </select>
+          </div>
+          <div>
+            <label for="aspiration">aspiration</label>
+            <select name="aspiration" id="aspiration">
+              <option value="std">std</option>
+              <option value="turbo">turbo</option>
+            </select>
+          </div>
+          <div>
+            <label for="doornumber">doornumber</label>
+            <select name="doornumber" id="doornumber">
+              <option value="two">two</option>
+              <option value="four">four</option>
+            </select>
+          </div>
+          <div>
+            <label for="carbody">carbody</label>
+            <select name="carbody" id="carbody">
+              <option value="convertible">convertible</option>
+              <option value="hatchback">hatchback</option>
+              <option value="sedan">sedan</option>
+              <option value="wagon">wagon</option>
+              <option value="hardtop">hardtop</option>
+            </select>
+          </div>
+          <div>
+            <label for="drivewheel">drivewheel</label>
+            <select name="drivewheel" id="drivewheel">
+              <option value="fwd">fwd</option>
+              <option value="rwd">rwd</option>
+              <option value="4wd">4wd</option>
+            </select>
+          </div>
+          <div>
+            <label for="enginelocation">enginelocation</label>
+            <select name="enginelocation" id="enginelocation">
+              <option value="front">front</option>
+              <option value="rear">rear</option>
+            </select>
+          </div>
+          <div>
+            <label for="enginetype">enginetype</label>
+            <select name="enginetype" id="enginetype">
+              <option value="dohc">dohc</option>
+              <option value="ohcv">ohcv</option>
+              <option value="ohc">ohc</option>
+              <option value="l">l</option>
+              <option value="rotor">rotor</option>
+              <option value="ohcf">ohcf</option>
+              <option value="dohcv">dohcv</option>
+            </select>
+          </div>
+          <div>
+            <label for="cylindernumber">cylindernumber</label>
+            <select name="cylindernumber" id="cylindernumber">
+              <option value="four">four</option>
+              <option value="six">six</option>
+              <option value="five">five</option>
+              <option value="three">three</option>
+              <option value="twelve">twelve</option>
+              <option value="two">two</option>
+              <option value="eight">eight</option>
+            </select>
+          </div>
+          <div>
+            <label for="fuelsystem">fuelsystem</label>
+            <select name="fuelsystem" id="fuelsystem">
+              <option value="mpfi">mpfi</option>
+              <option value="2bbl">2bbl</option>
+              <option value="mfi">mfi</option>
+              <option value="1bbl">1bbl</option>
+              <option value="spfi">spfi</option>
+              <option value="4bbl">4bbl</option>
+              <option value="idi">idi</option>
+              <option value="spdi">spdi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Numeric Features</h2>
+        <div class="row">
+          <div>
+            <label for="symboling">symboling</label>
+            <input name="symboling" id="symboling" type="number" step="1" value="{{ form.symboling if form else 0 }}" />
+          </div>
+          <div>
+            <label for="wheelbase">wheelbase</label>
+            <input name="wheelbase" id="wheelbase" type="number" step="0.1" value="{{ form.wheelbase if form else 99.0 }}" />
+          </div>
+          <div>
+            <label for="carlength">carlength</label>
+            <input name="carlength" id="carlength" type="number" step="0.1" value="{{ form.carlength if form else 170.0 }}" />
+          </div>
+          <div>
+            <label for="carwidth">carwidth</label>
+            <input name="carwidth" id="carwidth" type="number" step="0.1" value="{{ form.carwidth if form else 65.0 }}" />
+          </div>
+          <div>
+            <label for="carheight">carheight</label>
+            <input name="carheight" id="carheight" type="number" step="0.1" value="{{ form.carheight if form else 55.0 }}" />
+          </div>
+          <div>
+            <label for="curbweight">curbweight</label>
+            <input name="curbweight" id="curbweight" type="number" step="1" value="{{ form.curbweight if form else 2500 }}" />
+          </div>
+          <div>
+            <label for="enginesize">enginesize</label>
+            <input name="enginesize" id="enginesize" type="number" step="1" value="{{ form.enginesize if form else 120 }}" />
+          </div>
+          <div>
+            <label for="boreratio">boreratio</label>
+            <input name="boreratio" id="boreratio" type="number" step="0.01" value="{{ form.boreratio if form else 3.0 }}" />
+          </div>
+          <div>
+            <label for="stroke">stroke</label>
+            <input name="stroke" id="stroke" type="number" step="0.01" value="{{ form.stroke if form else 3.0 }}" />
+          </div>
+          <div>
+            <label for="compressionratio">compressionratio</label>
+            <input name="compressionratio" id="compressionratio" type="number" step="0.1" value="{{ form.compressionratio if form else 9.0 }}" />
+          </div>
+          <div>
+            <label for="horsepower">horsepower</label>
+            <input name="horsepower" id="horsepower" type="number" step="1" value="{{ form.horsepower if form else 100 }}" />
+          </div>
+          <div>
+            <label for="peakrpm">peakrpm</label>
+            <input name="peakrpm" id="peakrpm" type="number" step="1" value="{{ form.peakrpm if form else 5000 }}" />
+          </div>
+          <div>
+            <label for="citympg">citympg</label>
+            <input name="citympg" id="citympg" type="number" step="1" value="{{ form.citympg if form else 20 }}" />
+          </div>
+          <div>
+            <label for="highwaympg">highwaympg</label>
+            <input name="highwaympg" id="highwaympg" type="number" step="1" value="{{ form.highwaympg if form else 30 }}" />
+          </div>
+        </div>
+      </div>
+      <button type="submit">Predict Price</button>
+    </form>
+    <script>
+      const companyModelMap = {{ company_model_map | safe }};
+      const companySelect = document.getElementById('company');
+      const modelSelect = document.getElementById('model_name');
+
+      function updateModelOptions() {
+        const selectedCompany = companySelect.value;
+        const models = companyModelMap[selectedCompany] || [];
+        modelSelect.innerHTML = models.map(model => `<option value="${model}">${model}</option>`).join('');
+      }
+
+      companySelect.addEventListener('change', updateModelOptions);
+      window.addEventListener('load', () => {
+        updateModelOptions();
+        if ('{{ form.model_name if form else "" }}') {
+          const selectedModel = '{{ form.model_name if form else "" }}';
+          const option = Array.from(modelSelect.options).find(o => o.value === selectedModel);
+          if (option) option.selected = true;
+        }
+      });
+    </script>
+
+    {% if prediction is not none %}
+      <div class="result">
+        <h2>Predicted Price: {{ prediction }}</h2>
+      </div>
+    {% endif %}
+  </body>
+</html>
